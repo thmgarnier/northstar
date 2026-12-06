@@ -40,19 +40,38 @@ npm start
 
 Never put API keys in client components. Interpretation runs through `/api/interpret`.
 
-## Deploy with Coolify (Docker)
+## Deploy with Coolify (Docker) — IDS server
 
-Northstar ships a multi-stage `Dockerfile` using Next.js `output: "standalone"`.
+Northstar ships a multi-stage `Dockerfile` using Next.js `output: "standalone"` (non-root `nextjs` user, listens on port **3000**).
 
-1. In Coolify, create a new resource → **GitHub** → select `thmgarnier/northstar`.
-2. Branch: `cursor/northstar-app-8cef` (or `main` after merge).
-3. Build pack: **Dockerfile** (Coolify should detect `./Dockerfile`).
-4. Port: **3000**.
-5. Environment variables (optional):
-   - `OPENAI_API_KEY` — enable live AI interpretations
-   - `OPENAI_MODEL` — e.g. `gpt-4o-mini`
-   - `HOSTNAME=0.0.0.0` — recommended in Coolify/containers (also set in the image)
-6. Deploy. Health-check path can be `/today` or `/`.
+Use your **IDS Coolify** panel (hostname not stored in this repo — ask the team for the IDS Coolify URL if you don’t have it).
+
+### Coolify UI settings
+
+1. Open IDS Coolify → **+ New** → **Public Repository** or connected **GitHub** source.
+2. Repository: `https://github.com/thmgarnier/northstar` (or `thmgarnier/northstar`).
+3. Branch: **`cursor/northstar-app-8cef`** (until merged to `main`).
+4. Build pack: **Dockerfile** · Dockerfile location: `./Dockerfile` (repo root).
+5. Ports: expose **3000** (match container port 3000).
+6. Environment variables:
+   - `HOSTNAME=0.0.0.0` (required for phone/LAN access; already defaulted in the image)
+   - `OPENAI_API_KEY` — optional, live AI interpretations
+   - `OPENAI_MODEL` — optional, default `gpt-4o-mini`
+7. Domains / FQDN: create a Coolify domain for the app (wildcard or custom).
+8. Deploy. Suggested health check: `/today` or `/`.
+
+### Phone URL pattern
+
+After Coolify assigns a domain, open:
+
+`https://<your-app-fqdn>/today`
+
+Typical Coolify patterns (replace with **your** IDS domain — do not guess):
+
+- `https://northstar.<ids-coolify-base-domain>/today`
+- or whatever FQDN you set under the resource’s Domains tab
+
+There is no public Northstar URL documented here until IDS Coolify hostname + domain are confirmed.
 
 Local image check (when Docker is available):
 
