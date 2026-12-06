@@ -33,10 +33,33 @@ npm start
 
 | Variable | Required | Where | Purpose |
 |---|---|---|---|
-| `OPENAI_API_KEY` | No | Server only (`.env.local`) | Live chart/journal interpretation |
+| `OPENAI_API_KEY` | No | Server only (`.env.local` / Coolify) | Live chart/journal interpretation |
 | `OPENAI_MODEL` | No | Server only | Defaults to `gpt-4o-mini` |
+| `HOSTNAME` | No | Server | Set `0.0.0.0` in containers so the app listens on all interfaces |
+| `PORT` | No | Server | Defaults to `3000` |
 
 Never put API keys in client components. Interpretation runs through `/api/interpret`.
+
+## Deploy with Coolify (Docker)
+
+Northstar ships a multi-stage `Dockerfile` using Next.js `output: "standalone"`.
+
+1. In Coolify, create a new resource → **GitHub** → select `thmgarnier/northstar`.
+2. Branch: `cursor/northstar-app-8cef` (or `main` after merge).
+3. Build pack: **Dockerfile** (Coolify should detect `./Dockerfile`).
+4. Port: **3000**.
+5. Environment variables (optional):
+   - `OPENAI_API_KEY` — enable live AI interpretations
+   - `OPENAI_MODEL` — e.g. `gpt-4o-mini`
+   - `HOSTNAME=0.0.0.0` — recommended in Coolify/containers (also set in the image)
+6. Deploy. Health-check path can be `/today` or `/`.
+
+Local image check (when Docker is available):
+
+```bash
+docker build -t northstar .
+docker run --rm -p 3000:3000 -e HOSTNAME=0.0.0.0 northstar
+```
 
 ## Modes
 
