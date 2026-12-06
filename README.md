@@ -20,6 +20,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Styling uses **Tailwind CSS v4** via `@tailwindcss/postcss` (listed in `dependencies`, not only `devDependencies`) plus plain `src/app/base.css`. A full `npm install` is required — do not use `--omit=dev` / production-only installs for local development. If the UI looks unstyled, delete `.next` and restart `npm run dev` (avoid running multiple Next servers against the same folder).
+
 Production build:
 
 ```bash

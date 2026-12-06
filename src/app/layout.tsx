@@ -3,6 +3,7 @@ import { Figtree, Literata } from "next/font/google";
 import { AppStateProvider } from "@/context/AppStateContext";
 import { AppShell } from "@/components/layout/AppShell";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
+import "./base.css";
 import "./globals.css";
 
 const body = Figtree({
